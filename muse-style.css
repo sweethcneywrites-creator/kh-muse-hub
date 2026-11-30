@@ -372,3 +372,15 @@ body .thread-section .thread-table td .status { color:var(--dark)!important; }
 .khtd-entry .khtd-status-actions>.khtd-control{min-height:42px;box-sizing:border-box}
 @media(max-width:440px){.khtd-entry .khtd-badge{min-width:108px}}
 .khe-ticket{border-top-color:#bc9654;background:#fffcf7}.khe-pair-title{font-weight:800;color:#713448}.khe-choice{font-weight:800;color:#633a4d}.khe-search{width:100%;padding:12px 15px;border:1px solid #ddced2;border-radius:8px;margin:9px 0 16px;background:white}.khe-edit{margin-top:8px;padding-top:10px;border-top:1px solid #e6d8db}.khe-edit summary{cursor:pointer;font-weight:800;color:#744253}.khe-edit .khe-form{margin:12px 0 0}.khe-form [hidden]{display:none!important}
+
+/* Thread Directory — compact muse-colored accent cards */
+.khtd-muse-body .khtd-entry{margin:9px 0;padding:11px 14px;border:1px solid #e5dce1;border-left:4px solid var(--td-primary);border-radius:8px;background:#fff;gap:12px;}
+.khtd-entry-info{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;}
+.khtd-entry-title{display:flex;align-items:baseline;gap:8px 15px;flex-wrap:wrap;}
+.khtd-entry .khtd-entry-title b{font-size:17px;color:var(--td-dark);line-height:1.35;}
+.khtd-entry-type{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--td-dark);}
+.khtd-entry-writer{font-size:14px;color:#655a61;line-height:1.5;}
+.khtd-entry-date{font-size:12px;color:#71666d;line-height:1.5;}
+@media(max-width:650px){.khtd-entry .khtd-status-actions{width:100%;}.khtd-entry-info{flex-basis:100%;}.khtd-muse-body .khtd-entry{padding:10px 12px;}}
+
+.khtd-muse-body .khtd-entry:last-child{border-bottom:1px solid #e5dce1;}
