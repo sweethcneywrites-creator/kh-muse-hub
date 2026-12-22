@@ -35,18 +35,23 @@ function khIconNode(r,fallback){const selected=v56Field(r,'iconOverride');const 
 function khEverydayGroup(r){const t=norm(v56Title(r));if(/gift|hostess/.test(t))return 'the art of giving';if(/date night|tradition|celebrat/.test(t))return 'love & traditions';if(/wake|sleep|morning|evening|routine/.test(t))return 'daily rhythms';return 'moments to themselves';}
 function khEverydayLabel(r){return String(v56Title(r)).replace(/^favou?rite\s+/i,'').replace(/^way to spend a day off$/i,'a day off').replace(/^gift to /i,'to ');}
 function khLittleClass(r){
- const t=norm(v56Title(r)), k=norm(v56Field(r,'Category','Record Type')), label=t.replace(/^favou?rite\s+/, '');
+ const t=norm(v56Title(r)), k=norm(v56Field(r,'Category')).replace(/&/g,' and ').replace(/\s+/g,' ').trim(), label=t.replace(/^favou?rite\s+/, '');
  const lists=[['likes',/^likes?\b/],['dislikes',/^dislikes?\b/],['pet',/^pet[ -]?peeves?\b/],['guilty',/^guilty pleasures?\b/]];
+ const explicit={like:'likes',likes:'likes',dislike:'dislikes',dislikes:'dislikes','pet peeve':'pet','pet peeves':'pet','guilty pleasure':'guilty','guilty pleasures':'guilty','interests':'interests','hobbies':'interests','interests and hobbies':'interests','interests and pastimes':'interests','pastimes':'interests','everyday':'everyday','everyday life':'everyday','the everyday':'everyday','little details':'details','the little details':'details','food and drink':'food','senses and seasons':'senses','arts and entertainment':'arts','personal favorites':'personal'};
+ if(Object.hasOwn(explicit,k))return explicit[k];
+ const favorite=/^favou?rites?$/.test(k);
+ if(!favorite){
  for(const [id,re] of lists)if(re.test(t)||re.test(k))return id;
  if(/daily habits|contradictions|friendships|personality|quirks|relationships/.test(t))return 'details';
- if(/wake.up|sleep|routine|day off|rainy day|perfect (day|evening|morning)|date night|vacation|shopping destination|celebrat|hostess gift|gift to|childhood tradition|small indulgence|way to spend/.test(label))return 'everyday';
- if(/^favou?rite\b/.test(t)||/^(favorites|favourites|favorite|favourite)$/.test(k)){
+ if(/wake.up|sleep|routine|day off|ideal saturday|ideal sunday|ideal weekend|rainy day|perfect (day|evening|morning)|date night|vacation|shopping destination|celebrat|hostess gift|gift to|childhood tradition|small indulgence|way to spend/.test(label))return 'everyday';
+ }
+ if(favorite||/^favou?rite\b/.test(t)){
   if(/food|drink|dessert|cookie|breakfast|lunch|dinner|snack|meal|ice cream|cuisine|coffee|tea\b|restaurant|fruit|candy|cake|cocktail|wine|beer|flavor/.test(label))return 'food';
   if(/color|colour|flower|weather|season|time of day|scent|sound|smell/.test(label))return 'senses';
   if(/book|author|music|song|artist|band|movie|film|show|genre|podcast|album|actor|game|entertainment/.test(label))return 'arts';
   return 'personal';
  }
- if(/hobb|interest|pastime|activity/.test(k)||/^(hobbies|interests|pastimes)$/.test(t)||/riding|mentoring|cooking|repairs|estate history|gardening|reading|hiking|photography|painting|music|craft|fishing|woodwork/.test(t))return 'interests';
+ if(/hobb|interest|pastime|activity/.test(k)||/^(hobbies|interests|pastimes)$/.test(t)||/riding|mentoring|cooking|repairs|estate history|food and hosting|gardening|reading|hiking|photography|painting|music|craft|fishing|woodwork/.test(t))return 'interests';
  return 'details';
 }
 function khLittleThings(section,items){
